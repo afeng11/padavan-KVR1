@@ -3,6 +3,7 @@
 vhusbd_enable=$(nvram get virtualhere_enable)
 vhusbd_wan="$(nvram get virtualhere_wan)"
 vhusbd_v6="$(nvram get virtualhere_v6)"
+vhusbd_pass="$(nvram get virtualhere_pass)"
 vhusbd_bin="$(nvram get virtualhere_bin)"
 virtualhere_renum=`nvram get virtualhere_renum`
 if [ ! -z "$vhusbd_bin" ] ; then
@@ -72,6 +73,9 @@ start_vhusbd() {
 	logg "正在启动$vhusbd_bin"
  	if [ -f "$vhusbd_bin" ] ; then
 		[ ! -x "$vhusbd_bin" ] && chmod +x $vhusbd_bin
+	else
+		curl -Lko "$vhusbd_bin" --retry 3 --retry-delay 2 https://www.virtualhere.com/sites/default/files/usbserver/vhusbdmipsel || wget -O "$vhusbd_bin" --no-check-certificate https://www.virtualhere.com/sites/default/files/usbserver/vhusbdmipsel
+		[ ! -x "$vhusbd_bin" ] && chmod +x $vhusbd_bin
   	fi
  	if [ ! -f "$vhusbd_bin" ] || [[ "$($vhusbd_bin -h 2>&1 | wc -l)" -lt 2 ]] ; then
 		logg "程序${vhusbd_bin}不存在或不完整 不支持此架构，请下载上传后重试！"
@@ -93,6 +97,33 @@ AutoAttachToKernel=1
 
 VVR
 	
+	fi
+	auth=$(grep -E "^clientAuthorization=" /etc/storage/virtualhere.ini)
+	auth_script="/tmp/vhusbd_auth.sh"
+	if [ -n "$vhusbd_pass" ] ; then
+    		if [ -z "$auth" ] ; then
+        		echo 'clientAuthorization=/tmp/vhusbd_auth.sh "$VENDOR_ID$" "$PRODUCT_ID$" "$CLIENT_ID$" "$CLIENT_IP$" "$PRODUCT_SERIAL$" "$PASSWORD$" "$DEVPATH$" "$NICKNAME$" "$NUM_BINDINGS$"' >> /etc/storage/virtualhere.ini
+    		fi
+    		md5=$(echo -n "$vhusbd_pass" | md5sum | awk '{print $1}')
+    		cat > "$auth_script" <<EOF
+#!/bin/sh
+PASS_MD5="\$6"
+CORRECT="$md5"
+logger -t "【VirtualHere】" "供应商ID=【\$1】  产品ID=【\$2】  客户端账户=【\$3】  客户端IP=【\$4】  序列号=【\$5】  密码MD5=【\$6】  设备路径=【\$7】  客户端名称=【\$8】  当前连接数量=【\$9】"
+if [ "\$PASS_MD5" = "\$CORRECT" ]; then
+    logger -t "【VirtualHere】" "密码验证通过"
+    exit 1  # 密码正确
+else
+    logger -t "【VirtualHere】" "密码验证错误"
+    exit 2  # 密码错误
+fi
+EOF
+
+    		chmod +x "$auth_script"
+	else
+    		if [ -n "$auth" ]; then
+        		sed -i '/^clientAuthorization=/d' /etc/storage/virtualhere.ini
+    		fi
 	fi
 	vhusbdcmd="${vhusbd_bin} ${CMD} -b -c /etc/storage/virtualhere.ini"
 	logg "运行${vhusbdcmd}"

@@ -847,6 +847,7 @@ struct nvram_pair router_defaults[] = {
 	{ "lucky_cmd", "" },
 	{ "lucky_bin", "" },
 	{ "lucky_tag", "" },
+	{ "lucky_extra", "" },
 	{ "lucky_daji", "0" },
 #endif
 
@@ -854,6 +855,7 @@ struct nvram_pair router_defaults[] = {
 	/*easytier*/
 	{ "easytier_enable", "0" },
 	{ "easytier_config_server", "" },
+	{ "easytier_hostname", "" },
 	{ "easytier_bin", "/tmp/var/easytier-core" },
 	{ "easytier_log", "0" },
 	{ "easytier_ports", "11010" },
@@ -864,8 +866,12 @@ struct nvram_pair router_defaults[] = {
 	{ "easytier_web_protocol", "" },
 	{ "easytier_web_api", "11211" },
 	{ "easytier_web_log", "2" },
-	{ "easytier_web_html", "" },
+	{ "easytier_html_port", "11211" },
 	{ "easytier_web_bin", "/tmp/var/easytier-web" },
+	{ "easytier_api_host", "" },
+	{ "easytier_uuid", "" },
+	{ "easytier_geoip", "" },
+	{ "easytier_extra_args", "" },
 #endif
 
 #if defined(APP_BAFA)
@@ -885,6 +891,7 @@ struct nvram_pair router_defaults[] = {
 	{ "virtualhere_enable", "0" },
 	{ "virtualhere_wan", "0" },
 	{ "virtualhere_v6", "0" },
+	{ "virtualhere_pass", "" },
 	{ "virtualhere_bin", "/etc/storage/bin/virtualhere" },
 #endif
 
@@ -921,6 +928,8 @@ struct nvram_pair router_defaults[] = {
 	{ "vnts_web_wan", "0" },
 	{ "vnts_bin", "" },
 	{ "vnts_log", "0" },
+	{ "vnts_disable_group", "0" },
+	{ "vnts_disable_relay", "0" },
 #endif
 
 #if defined(APP_VNTCLI)
@@ -950,6 +959,7 @@ struct nvram_pair router_defaults[] = {
 	{ "vntcli_relay", "0" },
 	{ "vntcli_bin", "" },
 	{ "vntcli_wan", "" },
+	{ "vntcli_disable_relay", "0" },
 	{ "vntcli_routenum_x", "0" },
 	{ "vntcli_mappnum_x", "0" },
 #endif
@@ -968,7 +978,9 @@ struct nvram_pair router_defaults[] = {
 	{ "wxsend_appsecret", "" },
 	{ "wxsend_touser", "" },
 	{ "wxsend_template_id", "" },
+	{ "wxsend_webhook", "" },
 	{ "wxsend_title", "" },
+	{ "wxsend_content", "" },
 	{ "wxsend_notify_1", "0" },
 	{ "wxsend_notify_2", "0" },
 	{ "wxsend_notify_3", "0" },

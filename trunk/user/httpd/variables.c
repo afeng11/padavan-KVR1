@@ -1003,8 +1003,10 @@
 			{"vnts_web_user", "", NULL, EVM_RESTART_VNTS},
 			{"vnts_web_pass", "", NULL, EVM_RESTART_VNTS},
 			{"vnts_web_wan", "", NULL, EVM_RESTART_VNTS},
-			{"vnts_vnts_bin", "", NULL, EVM_RESTART_VNTS},
+			{"vnts_bin", "", NULL, EVM_RESTART_VNTS},
 			{"vnts_log", "", NULL, EVM_RESTART_VNTS},
+			{"vnts_disable_group", "", NULL, EVM_RESTART_VNTS},
+			{"vnts_disable_relay", "", NULL, EVM_RESTART_VNTS},
 			{"vnts.log", "File", NULL, EVM_RESTART_VNTS},
 			{0,0,0,0}
 	};
@@ -1037,6 +1039,7 @@
 			{"vntcli_relay", "", NULL, EVM_RESTART_VNTCLI},
 			{"vntcli_wan", "", NULL, EVM_RESTART_VNTCLI},
 			{"vntcli_bin", "", NULL, EVM_RESTART_VNTCLI},
+			{"vntcli_disable_relay", "", NULL, EVM_RESTART_VNTCLI},
 			{"scripts.vnt.conf", "File", NULL, EVM_RESTART_VNTCLI},
 			{"vntcli_routenum_x", "", NULL, EVM_RESTART_VNTCLI},
 			{"VNTCLIroute", "Group", ARGV((char*)variables_VNTCLI_VNTCLIroute, "8", "55", "vntcli_routenum_x"), EVM_RESTART_VNTCLI},
@@ -1379,6 +1382,7 @@
 			{"lucky_bin", "", NULL, EVM_RESTART_LUCKY},
 			{"lucky_daji", "", NULL, EVM_RESTART_LUCKY},
 			{"lucky_tag", "", NULL, EVM_RESTART_LUCKY},
+			{"lucky_extra", "", NULL, EVM_RESTART_LUCKY},
 			{"scripts.lucky.conf", "File", NULL, EVM_RESTART_LUCKY},
 			{0,0,0,0}
 	};
@@ -1466,6 +1470,7 @@
 	struct variable variables_EASYTIER[] = {
 			{"easytier_enable", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_config_server", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_hostname", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_bin", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_log", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_bin", "", NULL, EVM_RESTART_EASYTIER},
@@ -1477,8 +1482,12 @@
 			{"easytier_web_protocol", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_web_api", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_web_log", "", NULL, EVM_RESTART_EASYTIER},
-			{"easytier_web_html", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_html_port", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_api_host", "", NULL, EVM_RESTART_EASYTIER},
 			{"easytier_web_bin", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_uuid", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_geoip", "", NULL, EVM_RESTART_EASYTIER},
+			{"easytier_extra_args", "", NULL, EVM_RESTART_EASYTIER},
 			{"scripts.easytier.toml", "File", NULL, EVM_RESTART_EASYTIER},
 			{0,0,0,0}
 	};
@@ -1504,6 +1513,7 @@
 			{"virtualhere_enable", "", NULL, EVM_RESTART_VIRTUALHERE},
 			{"virtualhere_wan", "", NULL, EVM_RESTART_VIRTUALHERE},
 			{"virtualhere_v6", "", NULL, EVM_RESTART_VIRTUALHERE},
+			{"virtualhere_pass", "", NULL, EVM_RESTART_VIRTUALHERE},
 			{"virtualhere_bin", "", NULL, EVM_RESTART_VIRTUALHERE},
 			{"scripts.virtualhere.ini", "File", NULL, EVM_RESTART_VIRTUALHERE},
 			{0,0,0,0}
@@ -1538,7 +1548,9 @@
 			{"wxsend_appsecret", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_touser", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_template_id", "", NULL, EVM_RESTART_WXSEND},
+			{"wxsend_webhook", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_title", "", NULL, EVM_RESTART_WXSEND},
+			{"wxsend_content", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_notify_1", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_notify_2", "", NULL, EVM_RESTART_WXSEND},
 			{"wxsend_notify_3", "", NULL, EVM_RESTART_WXSEND},

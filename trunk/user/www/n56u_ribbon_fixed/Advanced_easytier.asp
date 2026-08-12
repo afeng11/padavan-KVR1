@@ -120,6 +120,8 @@ function change_easytier_enable(mflag){
 	var is_config_server = (m == "1") ? 1 : 0;
 	showhide_div("config_server_tr", is_config_server);
 	showhide_div("config_server_td", is_config_server);
+	showhide_div("hostname_tr", is_config_server);
+	showhide_div("hostname_td", is_config_server);
 
 }
 
@@ -265,6 +267,15 @@ function button_et_status() {
 	});
 }
 
+function button_etweb(){
+	var port = document.form.easytier_html_port.value;
+	if (port == '')
+	var port = '11210';
+	var porturl =window.location.protocol + '//' + window.location.hostname + ":" + port;
+	//alert(porturl);
+	window.open(porturl,'easytier-web');
+}
+
 </script>
 </head>
 
@@ -374,6 +385,12 @@ function button_et_status() {
 	<input class="btn btn-success" style="width:150px" type="button" value="官方Web控制台" onclick="window.open('https://easytier.cn/web', '_blank')" />
 	</td>
 	</tr><tr id="config_server_td"><td colspan="3"></td></tr>
+	<tr id="hostname_tr">
+	<th width="30%" style="border-top: 0 none;" title="--hostname  指定主机名，用于在web控制台识别设备的名称">主机名</th>
+	<td style="border-top: 0 none;">
+	<input name="easytier_hostname" type="text" class="input" id="easytier_hostname" placeholder="<% nvram_get_x("","computer_name"); %>" onkeypress="return is_string(this,event);" value="<% nvram_get_x("","easytier_hostname"); %>" size="32" maxlength="35" /></td>
+	</td>
+	</tr><tr id="hostname_td"><td colspan="3"></td></tr>
 	<tr>
 	<th style="border: 0 none;">程序路径</th>
 	<td style="border: 0 none;">
@@ -421,8 +438,7 @@ function button_et_status() {
 	<div id="wnd_et_web" style="display:none">
 	<table width="100%" cellpadding="4" cellspacing="0" class="table">
 <div class="alert alert-info" style="margin: 10px;">
-	自建WEB服务器，需要自行下载easytier-web程序和静态html文件上传并指定路径，也会自动在线下载。<br>
-<br><div>WEB控制台:【<a href="<% nvram_get_x("", "easytier_api"); %>" target="_blank"><% nvram_get_x("", "easytier_api"); %></a>】 </div>
+	自建WEB服务器，需要自行下载easytier-web-embed程序并更名为easytier-web上传并指定路径，也会自动在线下载。<br>
 	</div>
 	<table id="web_table" width="100%" align="center" cellpadding="4" cellspacing="0" class="table">
 	<tr>
@@ -464,7 +480,7 @@ function button_et_status() {
 	</td>
 	</tr><td colspan="3"></td>
 	<tr>
-	<th width="30%" style="border-top: 0 none;" title="-p   配置服务器的监听协议，用于被 easytier-core 连接, 可能的值：udp, tcp">监听协议</th>
+	<th width="30%" style="border-top: 0 none;" title="-p   配置服务器的监听协议，用于被 easytier-core 连接, 可能的值：udp, tcp, ws">监听协议</th>
 	<td style="border-top: 0 none;">
 	<input name="easytier_web_protocol" type="text" class="input" id="easytier_web_protocol" placeholder="udp" onkeypress="return is_string(this,event);" value="<% nvram_get_x("","easytier_web_protocol"); %>" size="32" maxlength="15" /></td>
 	</td>
@@ -474,7 +490,32 @@ function button_et_status() {
 	<td style="border-top: 0 none;">
 	<input name="easytier_web_api" type="text" class="input" id="easytier_web_api" placeholder="11211" onkeypress="return is_string(this,event);" value="<% nvram_get_x("","easytier_web_api"); %>" size="32" maxlength="55" />
 	</td>
-	</tr><td colspan="3"></td>	
+	</tr><td colspan="3"></td>
+	<tr>
+	<th width="30%" style="border-top: 0 none;" title="-l  web 前端使用的端口">WEB端口</th>
+	<td style="border-top: 0 none;">
+	<input name="easytier_html_port" type="text" class="input" id="easytier_html_port" placeholder="11210" onkeypress="return is_string(this,event);" value="<% nvram_get_x("","easytier_html_port"); %>" size="32" maxlength="55" />
+	&nbsp;<input class="btn btn-success" style="" type="button" value="打开WEB控制台" onclick="button_etweb()" />
+	</td>
+	</tr><td colspan="3"></td>
+	<tr>
+	<th style="border: 0 none;" title="--api-host  API 服务器的 URL，用于 web 前端连接">API服务器URL</th>
+	<td style="border: 0 none;">
+	<textarea maxlength="1024" class="input" name="easytier_api_host" id="easytier_api_host" placeholder="https://config-server.easytier.cn" style="width: 210px; height: 20px; resize: both; overflow: auto;"><% nvram_get_x("","easytier_api_host"); %></textarea>
+	</div>
+	</tr><td colspan="3"></td>
+	<tr> 
+	<th style="border: 0 none;" title="--geoip-db  数据库文件路径，用于查找客户端的位置，默认为嵌入文件（仅国家信息），推荐https://github.com/P3TERX/GeoLite.mmdb">IP数据库</th>
+	<td style="border: 0 none;">
+	<textarea maxlength="1024" class="input" name="easytier_geoip" id="easytier_geoip" placeholder="/etc/storage/easytier/GeoLite.mmdb" style="width: 210px; height: 20px; resize: both; overflow: auto;"><% nvram_get_x("","easytier_geoip"); %></textarea>
+	</div>
+	</tr><td colspan="3"></td>
+	<tr> 
+	<th style="border: 0 none;" title="你可以通过-h获取控制台程序的参数，这里可以添加上述没有的参数，例如：--disable-registration --allow-auto-create-user">额外参数</th>
+	<td style="border: 0 none;">
+	<textarea maxlength="1024" class="input" name="easytier_extra_args" id="easytier_extra_args" placeholder="--allow-auto-create-user" style="width: 210px; height: 20px; resize: both; overflow: auto;"><% nvram_get_x("","easytier_extra_args"); %></textarea>
+	</div>
+	</tr><td colspan="3"></td>
 	<tr> 
 	<th width="30%" style="border-top: 0 none;" title="--console-log-level  控制台日志级别">日志等级</th>
 	<td style="border-top: 0 none;">
@@ -489,11 +530,11 @@ function button_et_status() {
 	</td>
 	</tr><td colspan="3"></td>
 	<tr>
-	<th style="border: 0 none;">html路径</th>
+	<!-- <th style="border: 0 none;">html路径</th>
 	<td style="border: 0 none;">
 	<textarea maxlength="1024" class="input" name="easytier_web_html" id="easytier_web_html" placeholder="/etc/storage/easytier/web.html" style="width: 210px; height: 20px; resize: both; overflow: auto;"><% nvram_get_x("","easytier_web_html"); %></textarea>
 	</div><br><span style="color:#888;">自定义前端html的存放路径，填写完整的路径和文件名称</span>
-	</tr><td colspan="3"></td>
+	</tr><td colspan="3"></td> -->
 	<tr>
 	<th style="border: 0 none;">程序路径</th>
 	<td style="border: 0 none;">
@@ -530,15 +571,15 @@ function button_et_status() {
 	<tr>
 		<td colspan="5" style="border-top: 0 none; text-align: center;">
 			<!-- 按钮并排显示 -->
-			<input class="btn btn-success" id="btn_peer" style="width:100px; margin-right: 10px;" type="button" name="et_peer" value="对等节点信息" onclick="button_et_peer()" />
-			<input class="btn btn-success" id="btn_connector" style="width:100px; margin-right: 10px;" type="button" name="et_connector" value="管理连接器" onclick="button_et_connector()" />
-		<input class="btn btn-success" id="btn_stun" style="width:100px; margin-right: 10px;" type="button" name="et_stun" value="STUN 测试" onclick="button_et_stun()" />
-			<input class="btn btn-success" id="btn_route" style="width:100px; margin-right: 10px;" type="button" name="et_route" value="显示路由信息" onclick="button_et_route()" />
-			<input class="btn btn-success" id="btn_peer_center" style="width:100px; margin-right: 10px;" type="button" name="et_peer_center" value="全局对等信息" onclick="button_et_peer_center()" />
+			<input class="btn btn-success" id="btn_peer" style="width:100px; margin-right: 10px;" type="button" name="et_peer" value="节点信息" onclick="button_et_peer()" />
+			<input class="btn btn-success" id="btn_connector" style="width:100px; margin-right: 10px;" type="button" name="et_connector" value="连接器" onclick="button_et_connector()" />
+		<input class="btn btn-success" id="btn_stun" style="width:100px; margin-right: 10px;" type="button" name="et_stun" value="STUN 信息" onclick="button_et_stun()" />
+			<input class="btn btn-success" id="btn_route" style="width:100px; margin-right: 10px;" type="button" name="et_route" value="路由信息" onclick="button_et_route()" />
+			<input class="btn btn-success" id="btn_peer_center" style="width:100px; margin-right: 10px;" type="button" name="et_peer_center" value="全局节点" onclick="button_et_peer_center()" />
 			<input class="btn btn-success" id="btn_vpn_portal" style="width:100px; margin-right: 10px;" type="button" name="et_vpn_portal" value="WireGuard信息" onclick="button_et_vpn_portal()" />
-			<input class="btn btn-success" id="btn_node" style="width:100px; margin-right: 10px;" type="button" name="et_node" value="本机核心信息" onclick="button_et_node()" />
-			<input class="btn btn-success" id="btn_proxy" style="width:100px; margin-right: 10px;" type="button" name="et_proxy" value="TCP/KCP代理" onclick="button_et_proxy()" />
-			<input class="btn btn-success" id="btn_status" style="width:100px; margin-right: 10px;" type="button" name="et_status" value="运行状态信息" onclick="button_et_status()" />
+			<input class="btn btn-success" id="btn_node" style="width:100px; margin-right: 10px;" type="button" name="et_node" value="本机信息" onclick="button_et_node()" />
+			<input class="btn btn-success" id="btn_proxy" style="width:100px; margin-right: 10px;" type="button" name="et_proxy" value="代理信息" onclick="button_et_proxy()" />
+			<input class="btn btn-success" id="btn_status" style="width:100px; margin-right: 10px;" type="button" name="et_status" value="运行状态" onclick="button_et_status()" />
 		</td>
 	</tr>
 	<tr>
@@ -588,4 +629,5 @@ function button_et_status() {
 </body>
 
 </html>
+
 
